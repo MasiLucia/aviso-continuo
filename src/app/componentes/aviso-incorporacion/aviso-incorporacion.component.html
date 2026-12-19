@@ -1,0 +1,13 @@
+<div class="velo">
+  <div
+    class="aviso"
+    role="alertdialog"
+    aria-labelledby="incorporacion-titulo"
+    aria-describedby="incorporacion-texto"
+  >
+    <img src="iconos/icono-ue-ai.svg" alt="" />
+    <h2 id="incorporacion-titulo">{{ t().incorporacion.titulo }}</h2>
+    <p id="incorporacion-texto">{{ t().incorporacion.texto }}</p>
+    <button #boton type="button" (click)="confirmar.emit()">{{ t().incorporacion.boton }}</button>
+  </div>
+</div>

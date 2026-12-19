@@ -1,0 +1,82 @@
+<section class="config" aria-labelledby="config-titulo">
+  <h2 id="config-titulo">{{ t().config.titulo }}</h2>
+
+  <fieldset>
+    <legend>{{ t().config.escenario }}</legend>
+    @for (e of escenarios; track e) {
+      <label class="escenario" [class.escenario--activo]="config.escenario() === e">
+        <input
+          type="radio"
+          name="escenario"
+          [value]="e"
+          [checked]="config.escenario() === e"
+          (change)="aviso.cambiarEscenario(e)"
+        />
+        <span>
+          <strong>{{ t().config.escenarios[e].nombre }}</strong>
+          <small>{{ t().config.escenarios[e].detalle }}</small>
+        </span>
+      </label>
+    }
+  </fieldset>
+
+  <fieldset>
+    <legend>{{ t().config.acciones }}</legend>
+    <button type="button" class="principal" (click)="entrarTarde()">
+      {{ t().config.entrarTarde }}
+    </button>
+    <div class="pareja">
+      <button type="button" [disabled]="aviso.enPausa()" (click)="pausar()">
+        {{ t().config.pausa }}
+      </button>
+      <button type="button" (click)="aviso.reiniciar()">{{ t().config.reiniciar }}</button>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{ t().config.ajustes }}</legend>
+    <label class="fila">
+      <span>{{ t().config.intervalo }}</span>
+      <input
+        #intervalo
+        type="number"
+        inputmode="numeric"
+        [min]="minimo"
+        [max]="maximo"
+        [value]="config.intervaloMinutos()"
+        (change)="fijarIntervalo(intervalo)"
+      />
+    </label>
+    <label class="fila">
+      <span
+        >{{ t().config.demo }}<small>{{ t().config.demoDetalle }}</small></span
+      >
+      <input
+        type="checkbox"
+        role="switch"
+        [checked]="config.modoDemo()"
+        (change)="config.modoDemo.set(!config.modoDemo())"
+      />
+    </label>
+    <label class="fila">
+      <span>{{ t().config.sonido }}</span>
+      <input
+        type="checkbox"
+        role="switch"
+        [checked]="config.sonido()"
+        (change)="alternarSonido()"
+      />
+    </label>
+    <label class="fila">
+      <span
+        >{{ t().config.movimiento }}<small>{{ t().config.movimientoDetalle }}</small></span
+      >
+      <input
+        type="checkbox"
+        role="switch"
+        [checked]="config.movimiento()"
+        (change)="config.movimiento.set(!config.movimiento())"
+      />
+    </label>
+  </fieldset>
+</section>

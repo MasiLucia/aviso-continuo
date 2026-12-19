@@ -1,0 +1,120 @@
+:host {
+  display: block;
+  container: emision / size;
+}
+
+.emision {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+  color: #fff;
+  // El texto escala con el ancho del «móvil» para leerse en proyector.
+  font-size: clamp(14px, 3.5cqw, 22px);
+  background: linear-gradient(
+    178deg,
+    #1b1230 0%,
+    #4a2166 34%,
+    #b3476f 66%,
+    #ff9b78 88%,
+    #ffd3a8 100%
+  );
+}
+
+.emision__fondo,
+.emision__capas {
+  position: absolute;
+  inset: 0;
+}
+
+.emision__capas {
+  display: flex;
+  flex-direction: column;
+}
+
+.emision__etiqueta {
+  position: relative;
+  z-index: 30;
+  padding: 0.7em 0.7em 0.4em;
+  min-height: 3.4em;
+}
+
+.emision__contenido {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  padding: 0 0.7em 0.7em;
+}
+
+.emision__hueco {
+  flex: 1;
+  min-height: 0;
+}
+
+.emision__chat {
+  flex: 0 1 8.4em;
+  min-height: 0;
+}
+
+// Superpuestos: empiezan debajo de la etiqueta para no taparla nunca.
+.emision__superpuesto {
+  position: absolute;
+  inset: 3.6em 0 0;
+  z-index: 20;
+}
+
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35em;
+  font-size: 0.79em;
+
+  > * {
+    padding: 0.2em 0.5em;
+    border-radius: 6px;
+    background: rgb(20 10 36 / 82%);
+  }
+}
+
+.barra__vivo {
+  background: #a60f2d;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.barra__tiempo {
+  font-family: var(--fuente-datos);
+  margin-left: auto;
+}
+
+.pausa {
+  position: absolute;
+  inset: 3.6em 0 0;
+  z-index: 10;
+  display: grid;
+  place-content: center;
+  gap: 0.3em;
+  text-align: center;
+  background: #241638;
+
+  strong {
+    font-size: 1.5em;
+  }
+}
+
+// Emisión encogida (hoja abierta en móvil): se conservan avatar, subtítulos y avisos.
+@container emision (max-height: 480px) {
+  .emision__chat,
+  .emision__ficha {
+    display: none;
+  }
+}
+
+@media (max-width: 759px) {
+  .emision {
+    border-radius: 0;
+  }
+}

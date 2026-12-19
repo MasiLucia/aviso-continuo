@@ -1,0 +1,49 @@
+.velo {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: 1em;
+  background: rgb(20 10 36 / 72%);
+}
+
+.aviso {
+  width: min(100%, 24em);
+  display: grid;
+  justify-items: center;
+  gap: 0.6em;
+  padding: 1.2em;
+  border-radius: 18px;
+  background: #fff;
+  color: var(--tinta);
+  text-align: center;
+
+  img {
+    width: 4.6em;
+    height: 4.6em;
+  }
+
+  h2 {
+    font-size: 1.2em;
+  }
+
+  p {
+    font-size: 1.08em;
+    text-wrap: pretty;
+  }
+}
+
+button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 0.4em;
+  border: 0;
+  border-radius: 12px;
+  background: var(--acento);
+  color: #fff;
+  font-weight: 700;
+
+  &:hover {
+    background: var(--acento-fuerte);
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "prototipo": "Aviso Continuo",
+  "advertencia": "Datos simulados. El resultado se mide con el estándar propuesto en el TFE, no con el RIA.",
+  "exportadoEn": "2026-12-19T14:46:36.470Z",
+  "configuracion": {
+    "escenario": "sin-aviso",
+    "intervaloMinutos": 5,
+    "modoDemostracion": true,
+    "factorTiempo": 15
+  },
+  "avisoContinuo": "NO CUMPLE",
+  "condiciones": {
+    "etiquetaVisible": false,
+    "recordatorioAlDia": false,
+    "espectadoresSinAviso": 1
+  },
+  "totalFallos": 3,
+  "eventos": [
+    {
+      "id": 1,
+      "tipo": "emision-iniciada",
+      "resultado": "info",
+      "hora": "2026-12-19T14:45:49.773Z",
+      "segundoEmision": 0,
+      "escenario": "continuo",
+      "referencias": []
+    },
+    {
+      "id": 2,
+      "tipo": "etiqueta-visible",
+      "resultado": "ok",
+      "hora": "2026-12-19T14:45:49.832Z",
+      "segundoEmision": 0,
+      "escenario": "continuo",
+      "referencias": [
+        "ria-50-5",
+        "codigo-1-2-2-b",
+        "tfe-aviso-continuo"
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "etiqueta-verificada",
+      "resultado": "ok",
+      "hora": "2026-12-19T14:45:55.026Z",
+      "segundoEmision": 61,
+      "escenario": "continuo",
+      "referencias": [
+        "ria-50-5",
+        "codigo-1-2-2-b",
+        "tfe-aviso-continuo"
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "etiqueta-verificada",
+      "resultado": "ok",
+      "hora": "2026-12-19T14:45:59.026Z",
+      "segundoEmision": 121,
+      "escenario": "continuo",
+      "referencias": [
+        "ria-50-5",
+        "codigo-1-2-2-b",
+        "tfe-aviso-continuo"
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "etiqueta-verificada",
+      "resultado": "ok",
+      "hora": "2026-12-19T14:46:03.026Z",
+      "segundoEmision": 181,
+      "escenario": "continuo",
+      "referencias": [
+        "ria-50-5",
+        "codigo-1-2-2-b",
+        "tfe-aviso-continuo"
+      ]
+    },
+    {
+      "id": 6,
+      "tipo": "etiqueta-verificada",
+      "resultado": "ok",
+      "hora": "2026-12-19T14:46:07.026Z",
+      "segundoEmision": 241,
+      "escenario": "continuo",
+      "referencias": [
+        "ria-50-5",
+        "codigo-1-2-2-b",
+        "tfe-aviso-continuo"
+      ]
+    },
+    {
+      "id": 7,
+      "tipo": "recordatorio-mostrado",
+      "resultado": "ok",
+      "hora": "2026-12-19T14:46:11.027Z",
+      "segundoEmision": 301,
+      "escenario": "continuo",
+      "motivo": "periodico",
+      "referencias": [
+        "codigo-1-2-2-b",
+        "kftc-2020",
+        "tfe-aviso-continuo"
+      ]
+    },
+    {
+      "id": 8,
+      "tipo": "etiqueta-verificada",
+      "resultado": "ok",
+      "hora": "2026-12-19T14:46:11.027Z",
+      "segundoEmision": 301,
+      "escenario": "continuo",
+      "referencias": [
+        "ria-50-5",
+        "codigo-1-2-2-b",
+        "tfe-aviso-continuo"
+      ]
+    },
+    {
+      "id": 9,
+      "tipo": "incorporacion-mostrada",
+      "resultado": "ok",
+      "hora": "2026-12-19T14:46:12.421Z",
+      "segundoEmision": 4500,
+      "escenario": "continuo",
+      "motivo": "entrada",
+      "referencias": [
+        "ria-50-5",
+        "directrices-143",
+        "tfe-aviso-continuo"
+      ]
+    },
+    {
+      "id": 10,
+      "tipo": "incorporacion-confirmada",
+      "resultado": "info",
+      "hora": "2026-12-19T14:46:13.437Z",
+      "segundoEmision": 4515,
+      "escenario": "continuo",
+      "referencias": [
+        "ria-50-5",
+        "directrices-143",
+        "tfe-aviso-continuo"
+      ]
+    },
+    {
+      "id": 11,
+      "tipo": "escenario-cambiado",
+      "resultado": "info",
+      "hora": "2026-12-19T14:46:13.973Z",
+      "segundoEmision": 4522,
+      "escenario": "sin-aviso",
+      "referencias": []
+    },
+    {
+      "id": 12,
+      "tipo": "etiqueta-no-visible",
+      "resultado": "fallo",
+      "hora": "2026-12-19T14:46:13.986Z",
+      "segundoEmision": 4522,
+      "escenario": "sin-aviso",
+      "referencias": [
+        "ria-50-5",
+        "codigo-1-2-2-b",
+        "tfe-aviso-continuo"
+      ]
+    },
+    {
+      "id": 13,
+      "tipo": "incorporacion-omitida",
+      "resultado": "fallo",
+      "hora": "2026-12-19T14:46:15.207Z",
+      "segundoEmision": 4541,
+      "escenario": "sin-aviso",
+      "motivo": "entrada",
+      "referencias": [
+        "ria-50-5",
+        "directrices-143",
+        "tfe-aviso-continuo"
+      ]
+    },
+    {
+      "id": 14,
+      "tipo": "etiqueta-verificada",
+      "resultado": "fallo",
+      "hora": "2026-12-19T14:46:16.276Z",
+      "segundoEmision": 4560,
+      "escenario": "sin-aviso",
+      "referencias": [
+        "ria-50-5",
+        "codigo-1-2-2-b",
+        "tfe-aviso-continuo"
+      ]
+    },
+    {
+      "id": 15,
+      "tipo": "etiqueta-verificada",
+      "resultado": "fallo",
+      "hora": "2026-12-19T14:46:20.526Z",
+      "segundoEmision": 4623,
+      "escenario": "sin-aviso",
+      "referencias": [
+        "ria-50-5",
+        "codigo-1-2-2-b",
+        "tfe-aviso-continuo"
+      ]
+    },
+    {
+      "id": 16,
+      "tipo": "etiqueta-verificada",
+      "resultado": "fallo",
+      "hora": "2026-12-19T14:46:24.526Z",
+      "segundoEmision": 4683,
+      "escenario": "sin-aviso",
+      "referencias": [
+        "ria-50-5",
+        "codigo-1-2-2-b",
+        "tfe-aviso-continuo"
+      ]
+    },
+    {
+      "id": 17,
+      "tipo": "etiqueta-verificada",
+      "resultado": "fallo",
+      "hora": "2026-12-19T14:46:28.276Z",
+      "segundoEmision": 4740,
+      "escenario": "sin-aviso",
+      "referencias": [
+        "ria-50-5",
+        "codigo-1-2-2-b",
+        "tfe-aviso-continuo"
+      ]
+    },
+    {
+      "id": 18,
+      "tipo": "recordatorio-omitido",
+      "resultado": "fallo",
+      "hora": "2026-12-19T14:46:32.276Z",
+      "segundoEmision": 4800,
+      "escenario": "sin-aviso",
+      "motivo": "periodico",
+      "referencias": [
+        "codigo-1-2-2-b",
+        "kftc-2020",
+        "tfe-aviso-continuo"
+      ]
+    },
+    {
+      "id": 19,
+      "tipo": "etiqueta-verificada",
+      "resultado": "fallo",
+      "hora": "2026-12-19T14:46:32.276Z",
+      "segundoEmision": 4800,
+      "escenario": "sin-aviso",
+      "referencias": [
+        "ria-50-5",
+        "codigo-1-2-2-b",
+        "tfe-aviso-continuo"
+      ]
+    },
+    {
+      "id": 20,
+      "tipo": "etiqueta-verificada",
+      "resultado": "fallo",
+      "hora": "2026-12-19T14:46:36.276Z",
+      "segundoEmision": 4860,
+      "escenario": "sin-aviso",
+      "referencias": [
+        "ria-50-5",
+        "codigo-1-2-2-b",
+        "tfe-aviso-continuo"
+      ]
+    }
+  ],
+  "referencias": [
+    {
+      "id": "ria-50-5",
+      "fuente": "RIA",
+      "cita": "Art. 50.5, Reglamento (UE) 2024/1689",
+      "alcance": "Vinculante. Información clara y distinguible, a más tardar en la primera interacción o exposición, y accesible."
+    },
+    {
+      "id": "codigo-1-2-2-b",
+      "fuente": "Código",
+      "cita": "Código de buenas prácticas sobre marcado y etiquetado, submedida 1.2.2.b",
+      "alcance": "Voluntario; ultrasuplantaciones en video. Etiqueta al inicio, a intervalos regulares cuando sea posible y tras interrupciones; alienta la permanente."
+    },
+    {
+      "id": "tfe-aviso-continuo",
+      "fuente": "TFE",
+      "cita": "Propuesta del TFE: aviso continuo",
+      "alcance": "Propuesta académica: etiqueta permanente, aviso de incorporación y recordatorio periódico, con registro auditable."
+    },
+    {
+      "id": "kftc-2020",
+      "fuente": "Analogía",
+      "cita": "KFTC (Corea del Sur), pauta de 2020 para directos",
+      "alcance": "Derecho comparado, por analogía: cada 5 minutos, pero referida a revelar publicidad, no a presentadores de IA."
+    },
+    {
+      "id": "directrices-143",
+      "fuente": "Directrices",
+      "cita": "Directrices de la Comisión sobre el art. 50 (C/2026/6005), punto 143",
+      "alcance": "No vinculante. La primera exposición se valora también respecto de cada persona que llega después."
+    }
+  ]
+}

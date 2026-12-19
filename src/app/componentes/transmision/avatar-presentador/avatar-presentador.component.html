@@ -1,0 +1,69 @@
+<svg
+  viewBox="0 0 360 640"
+  preserveAspectRatio="xMidYMin slice"
+  role="img"
+  [attr.aria-label]="t().emision.avatar"
+>
+  <defs>
+    <linearGradient id="cuerpo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7be0d6" />
+      <stop offset="0.55" stop-color="#6a6fd1" />
+      <stop offset="1" stop-color="#3b2270" />
+    </linearGradient>
+    <linearGradient id="cabeza" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9fff8" />
+      <stop offset="0.5" stop-color="#8fd3ea" />
+      <stop offset="1" stop-color="#7a6fe0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Anclado arriba: la cabeza se ve también con la emisión encogida. -->
+  <g transform="translate(0 -72)">
+    <!-- Arcos de aurora -->
+    <g fill="none" stroke-linecap="round" class="arcos">
+      <path
+        d="M-20 330 A200 200 0 0 1 380 330"
+        stroke="#ffb08f"
+        stroke-opacity=".5"
+        stroke-width="3"
+      />
+      <path
+        d="M10 330 A170 170 0 0 1 350 330"
+        stroke="#ffd3a8"
+        stroke-opacity=".4"
+        stroke-width="2"
+      />
+      <path
+        d="M40 330 A140 140 0 0 1 320 330"
+        stroke="#fff"
+        stroke-opacity=".25"
+        stroke-width="2"
+      />
+    </g>
+
+    <g class="busto">
+      <path
+        d="M40 760 L40 600 C40 470 110 412 180 412 C250 412 320 470 320 600 L320 760 Z"
+        fill="url(#cuerpo)"
+      />
+      <rect x="158" y="356" width="44" height="80" rx="22" fill="#6f8fdc" />
+      <g class="cabeza">
+        <rect x="112" y="186" width="136" height="192" rx="68" fill="url(#cabeza)" />
+        <!-- Barras de voz en lugar de rasgos faciales -->
+        <g fill="#2a1850">
+          @for (b of barras; track b) {
+            <rect
+              class="voz"
+              [style.animation-delay.ms]="b * 110"
+              [attr.x]="146 + b * 15"
+              y="296"
+              width="8"
+              height="34"
+              rx="4"
+            />
+          }
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

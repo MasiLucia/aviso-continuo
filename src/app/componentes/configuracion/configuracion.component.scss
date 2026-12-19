@@ -1,0 +1,135 @@
+.config {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+h2 {
+  font-size: 1.1rem;
+}
+
+fieldset {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 4px;
+  font-weight: 600;
+  color: var(--tinta-suave);
+}
+
+small {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+}
+
+.escenario {
+  display: flex;
+  gap: 10px;
+  padding: 6px 12px;
+  border: 1px solid var(--borde-control);
+  border-radius: 10px;
+  cursor: pointer;
+
+  input {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 2px 0 0;
+    accent-color: var(--acento);
+  }
+}
+
+.escenario--activo {
+  border-color: var(--acento);
+  background: #f6f0fb;
+  box-shadow: inset 0 0 0 1px var(--acento);
+}
+
+// Acciones secundarias, una junto a otra.
+.pareja {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+button {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--borde-control);
+  border-radius: 10px;
+  background: #fff;
+  font-weight: 600;
+
+  &:hover:not(:disabled) {
+    background: var(--info-fondo);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
+
+.principal {
+  border-color: var(--acento);
+  background: var(--acento);
+  color: #fff;
+
+  &:hover:not(:disabled) {
+    background: var(--acento-fuerte);
+  }
+}
+
+.fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+
+  input[type='number'] {
+    width: 5em;
+    min-height: 40px;
+    padding: 0 8px;
+    border: 1px solid var(--borde-control);
+    border-radius: 8px;
+  }
+}
+
+// Interruptor accesible sobre un checkbox nativo.
+input[role='switch'] {
+  flex: none;
+  appearance: none;
+  position: relative;
+  width: 46px;
+  height: 26px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--borde-control);
+  cursor: pointer;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    transition: translate 0.15s;
+  }
+
+  &:checked {
+    background: var(--acento);
+  }
+
+  &:checked::after {
+    translate: 20px 0;
+  }
+}

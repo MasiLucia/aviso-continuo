@@ -1,0 +1,73 @@
+:host {
+  position: relative;
+  display: block;
+}
+
+.ficha {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.6em;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--tinta);
+}
+
+.ficha__foto {
+  width: 2.6em;
+  height: 3em;
+}
+
+.ficha__datos {
+  flex: 1;
+  min-width: 0;
+}
+
+.ficha__nombre {
+  font-weight: 600;
+  font-size: 0.95em;
+}
+
+.ficha__precios {
+  strong {
+    font-size: 1.2em;
+  }
+
+  s {
+    margin-left: 0.4em;
+    color: var(--tinta-suave);
+    font-size: 0.88em;
+  }
+}
+
+button {
+  min-height: 44px;
+  padding: 0 1.1em;
+  border: 0;
+  border-radius: 10px;
+  background: var(--acento);
+  color: #fff;
+  font-weight: 700;
+
+  &:hover {
+    background: var(--acento-fuerte);
+  }
+}
+
+.mensaje {
+  position: absolute;
+  inset: auto 0 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mensaje--visible {
+  bottom: calc(100% + 0.4em);
+  padding: 0.5em 0.8em;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--tinta);
+  font-weight: 600;
+  text-align: center;
+  opacity: 1;
+}

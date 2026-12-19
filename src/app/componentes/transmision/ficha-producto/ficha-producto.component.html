@@ -1,0 +1,23 @@
+<div class="ficha">
+  <svg class="ficha__foto" viewBox="0 0 48 60" aria-hidden="true">
+    <rect x="19" y="2" width="10" height="14" rx="4" fill="#3a1d5c" />
+    <rect x="16" y="14" width="16" height="8" rx="2" fill="#5a2a8a" />
+    <rect x="9" y="22" width="30" height="36" rx="7" fill="#ffb08f" />
+    <rect x="14" y="33" width="20" height="13" rx="2" fill="#fff" />
+  </svg>
+  <div class="ficha__datos">
+    <p class="ficha__nombre">{{ producto.nombre[idioma.idioma()] }}</p>
+    <p class="ficha__precios">
+      <span class="solo-lector">{{ t().emision.ahora }} </span><strong>{{
+        idioma.precio(producto.precio)
+      }}</strong>
+      <span class="solo-lector">{{ t().emision.antes }} </span><s>{{
+        idioma.precio(producto.precioAnterior)
+      }}</s>
+    </p>
+  </div>
+  <button type="button" (click)="comprar()">{{ t().emision.comprar }}</button>
+</div>
+<p class="mensaje" role="status" [class.mensaje--visible]="mensaje()">
+  {{ mensaje() ? t().emision.compraSimulada : '' }}
+</p>

@@ -1,0 +1,58 @@
+<section class="emision" [attr.aria-label]="t().emision.region">
+  <div class="emision__fondo">
+    <app-avatar-presentador />
+  </div>
+
+  <div class="emision__capas">
+    <!-- 1. Etiqueta permanente: siempre por encima de cualquier otra capa. -->
+    <div class="emision__etiqueta">
+      @if (aviso.etiquetaActiva()) {
+        <app-etiqueta-permanente
+          [infoAbierta]="aviso.infoAbierta()"
+          (alternarInfo)="aviso.infoAbierta.set(!aviso.infoAbierta())"
+        />
+      }
+    </div>
+
+    <div class="emision__contenido" [inert]="bloqueada()">
+      <div class="barra">
+        <strong class="barra__tienda">{{ tienda }}</strong>
+        <span class="barra__vivo">{{ t().emision.enVivo }}</span>
+        <span class="barra__dato"
+          >{{ idioma.numero(mock.espectadores()) }} {{ t().emision.espectadores }}</span
+        >
+        <span class="barra__dato barra__tiempo">
+          <span class="solo-lector">{{ t().emision.minuto }}</span>{{ tiempo() }}
+        </span>
+      </div>
+
+      <div class="emision__hueco"></div>
+
+      <app-subtitulos />
+
+      <!-- 3. Recordatorio periódico: banner sobre el chat. -->
+      <app-recordatorio-periodico />
+
+      <app-chat-en-vivo class="emision__chat" />
+      <app-ficha-producto class="emision__ficha" />
+    </div>
+
+    <!-- 2. Aviso de incorporación. -->
+    @if (aviso.avisoIncorporacion(); as incorporacion) {
+      <app-aviso-incorporacion
+        class="emision__superpuesto"
+        [clave]="incorporacion.id"
+        (confirmar)="aviso.confirmarIncorporacion()"
+      />
+    } @else if (aviso.infoAbierta() && aviso.etiquetaActiva()) {
+      <app-panel-informacion class="emision__superpuesto" (cerrar)="aviso.infoAbierta.set(false)" />
+    }
+
+    @if (aviso.enPausa()) {
+      <div class="pausa" role="status">
+        <strong>{{ t().emision.pausa }}</strong>
+        <span>{{ t().emision.pausaDetalle }}</span>
+      </div>
+    }
+  </div>
+</section>

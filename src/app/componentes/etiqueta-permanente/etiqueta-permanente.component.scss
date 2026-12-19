@@ -1,0 +1,38 @@
+.distintivo {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto; // Esquina superior derecha, sin otros elementos encima.
+  padding: 0.15em 0.35em 0.15em 0.2em;
+  border-radius: 999px;
+  background: #fff;
+  color: #000;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+img {
+  width: 2.5em;
+  height: 2.5em;
+  flex: none;
+}
+
+button {
+  flex: none;
+  width: max(1.9em, 28px);
+  height: max(1.9em, 28px);
+  border: 2px solid #000;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  font-weight: 800;
+  font-family: Georgia, 'Times New Roman', serif;
+
+  &:hover,
+  &[aria-expanded='true'] {
+    background: #000;
+    color: #fff;
+  }
+}

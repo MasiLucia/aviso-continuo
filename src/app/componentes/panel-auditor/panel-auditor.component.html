@@ -1,0 +1,112 @@
+<section class="auditor" aria-labelledby="auditor-titulo">
+  <h2 id="auditor-titulo">{{ t().auditor.titulo }}</h2>
+
+  <div class="indicador" [class.indicador--fallo]="!auditoria.cumple()">
+    <p role="status" class="indicador__estado">
+      <span>{{ t().auditor.indicador }}:</span>
+      <strong>{{ auditoria.cumple() ? t().auditor.cumple : t().auditor.noCumple }}</strong>
+    </p>
+    <p class="indicador__estandar">{{ t().auditor.estandar }}</p>
+  </div>
+
+  <ul class="condiciones" [attr.aria-label]="t().auditor.condiciones">
+    <li [class.mal]="estado().etiquetaVisible !== true">
+      <span>{{ t().auditor.etiqueta }}</span>
+      <strong>{{
+        estado().etiquetaVisible === null
+          ? t().auditor.sinMedir
+          : estado().etiquetaVisible
+            ? t().auditor.visible
+            : t().auditor.noVisible
+      }}</strong>
+    </li>
+    <li [class.mal]="!estado().recordatorioAlDia">
+      <span>{{ t().auditor.recordatorio }}</span>
+      <strong>
+        @if (estado().recordatorioAlDia) {
+          {{ t().auditor.proximo }} {{ proximo() }}
+        } @else {
+          {{ t().auditor.omitido }}
+        }
+      </strong>
+    </li>
+    <li [class.mal]="estado().espectadoresSinAviso > 0">
+      <span>{{ t().auditor.incorporacion }}</span>
+      <strong>
+        @if (estado().espectadoresSinAviso === 0) {
+          {{ t().auditor.todosAvisados }}
+        } @else {
+          {{ t().auditor.sinAviso }} {{ estado().espectadoresSinAviso }}
+        }
+      </strong>
+    </li>
+  </ul>
+
+  <div class="herramientas">
+    <h3>
+      {{ t().auditor.registro }} <span>({{ auditoria.fallos() }} {{ t().auditor.fallos }})</span>
+    </h3>
+    <button type="button" (click)="exportar()">{{ t().auditor.exportar }}</button>
+  </div>
+  <label class="opcion">
+    <input
+      type="checkbox"
+      [checked]="verVerificaciones()"
+      (change)="verVerificaciones.set(!verVerificaciones())"
+    />
+    {{ t().auditor.verVerificaciones }} ({{ verificaciones() }})
+  </label>
+
+  <div class="tabla" tabindex="0" role="region" [attr.aria-label]="t().auditor.registro">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ t().auditor.hora }}</th>
+          <th scope="col">{{ t().auditor.minuto }}</th>
+          <th scope="col">{{ t().auditor.evento }}</th>
+          <th scope="col">{{ t().auditor.referencias }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (e of filas(); track e.id) {
+          <tr [attr.data-resultado]="e.resultado" [attr.data-tipo]="e.tipo">
+            <td class="dato">{{ hora(e) }}</td>
+            <td class="dato">{{ minuto(e) }}</td>
+            <td>
+              <span class="marca" aria-hidden="true">{{
+                e.resultado === 'ok' ? '✓' : e.resultado === 'fallo' ? '✕' : '•'
+              }}</span>
+              <span class="solo-lector">{{ t().auditor.resultado[e.resultado] }}: </span>
+              {{ t().auditor.eventos[e.tipo] }}
+              @if (detalle(e); as d) {
+                <small>({{ d }})</small>
+              }
+            </td>
+            <td>
+              @for (r of e.referencias; track r) {
+                <span class="ref" [attr.data-fuente]="referencias[r].fuente">{{
+                  referencias[r].fuente
+                }}</span>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <details class="leyenda">
+    <summary>{{ t().auditor.leyenda }}</summary>
+    <dl>
+      @for (r of leyenda; track r.id) {
+        <div>
+          <dt>
+            <span class="ref" [attr.data-fuente]="r.fuente">{{ r.fuente }}</span>
+            {{ r.cita[idioma.idioma()] }}
+          </dt>
+          <dd>{{ r.alcance[idioma.idioma()] }}</dd>
+        </div>
+      }
+    </dl>
+  </details>
+</section>

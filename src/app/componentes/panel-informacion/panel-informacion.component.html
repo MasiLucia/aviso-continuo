@@ -1,0 +1,55 @@
+<div id="panel-informacion" class="info" role="dialog" aria-labelledby="info-titulo">
+  <div class="info__cabecera">
+    <h2 #titulo id="info-titulo" tabindex="-1">{{ t().info.titulo }}</h2>
+    <button
+      type="button"
+      class="info__cerrar"
+      [attr.aria-label]="t().info.cerrar"
+      (click)="cerrar.emit()"
+    >
+      <span aria-hidden="true">✕</span>
+    </button>
+  </div>
+
+  <dl>
+    <div>
+      <dt>{{ t().info.naturaleza }}</dt>
+      <dd>{{ t().info.naturalezaValor }}</dd>
+    </div>
+    <div>
+      <dt>{{ t().info.comerciante }}</dt>
+      <dd>{{ comerciante.razonSocial }} · {{ comerciante.contacto }}</dd>
+    </div>
+    <div>
+      <dt>{{ t().info.proveedor }}</dt>
+      <dd>{{ proveedor.nombre }}</dd>
+    </div>
+    <div>
+      <dt>{{ t().info.imita }}</dt>
+      <dd>{{ avatar.imitaPersonaReal ? t().info.si : t().info.no }}</dd>
+    </div>
+    <div>
+      <dt>{{ t().info.ultra }}</dt>
+      <dd>
+        {{ avatar.ultrasuplantacion ? t().info.si : t().info.no
+        }}<small>{{ t().info.ultraNota }}</small>
+      </dd>
+    </div>
+    <div>
+      <dt>{{ t().info.base }}</dt>
+      <dd class="info__texto">{{ t().info.baseValor }}</dd>
+    </div>
+  </dl>
+
+  <button type="button" class="info__enlace" (click)="mostrarReclamo.set(true)">
+    {{ t().info.reclamar }}
+  </button>
+  <p class="info__nota" role="status">{{ mostrarReclamo() ? t().info.reclamarNota : '' }}</p>
+
+  <details>
+    <summary>{{ t().info.tecnico }}</summary>
+    <app-panel-tecnico />
+  </details>
+
+  <p class="info__nota">{{ t().info.icono }}</p>
+</div>

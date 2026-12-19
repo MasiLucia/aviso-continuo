@@ -1,0 +1,47 @@
+<header class="cabecera">
+  <div class="cabecera__titulos">
+    <h1>{{ t().app.titulo }}</h1>
+    <p>{{ t().app.subtitulo }}</p>
+  </div>
+
+  @if (!esAncho()) {
+    <nav class="pestanas" [attr.aria-label]="t().app.paneles">
+      <button
+        type="button"
+        aria-controls="panel-auditor"
+        [attr.aria-expanded]="panel() === 'auditor'"
+        (click)="alternar('auditor')"
+      >
+        {{ t().auditor.titulo }}
+      </button>
+      <button
+        type="button"
+        aria-controls="panel-config"
+        [attr.aria-expanded]="panel() === 'configuracion'"
+        (click)="alternar('configuracion')"
+      >
+        {{ t().config.titulo }}
+      </button>
+    </nav>
+  }
+
+  <label class="idioma">
+    <span class="solo-lector">{{ t().app.idioma }}</span>
+    <select [value]="idioma.idioma()" (change)="cambiarIdioma($any($event.target).value)">
+      <option value="es">Español</option>
+      <option value="en">English</option>
+    </select>
+  </label>
+</header>
+
+<main class="escenario">
+  <app-transmision class="escenario__emision" />
+
+  <div id="panel-auditor" class="panel panel--auditor" [hidden]="!verAuditor()">
+    <app-panel-auditor />
+  </div>
+
+  <div id="panel-config" class="panel panel--config" [hidden]="!verConfiguracion()">
+    <app-configuracion (accion)="cerrarSiMovil()" />
+  </div>
+</main>
