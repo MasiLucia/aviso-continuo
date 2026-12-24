@@ -11,7 +11,6 @@ describe('AvisoContinuoService', () => {
   let config: ConfiguracionService;
 
   const contar = (tipo: TipoEvento) => auditoria.eventos().filter((e) => e.tipo === tipo).length;
-  /** Avanza en pasos de un segundo real, como haría el temporizador. */
   const avanzar = (segundos: number) => {
     for (let i = 0; i < segundos; i++) aviso.avanzar(1000);
   };
@@ -105,7 +104,6 @@ describe('AvisoContinuoService', () => {
     aviso.cambiarEscenario('continuo');
     aviso.informarVisibilidadEtiqueta(true);
     expect(aviso.avisoIncorporacion()).not.toBeNull();
-    // El recordatorio espera a que se cierre el aviso de incorporación.
     avanzar(1);
     expect(aviso.recordatorio()).toBeNull();
     expect(auditoria.cumple()).toBe(false);

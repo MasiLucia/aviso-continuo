@@ -2,10 +2,6 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { AvisoContinuoService } from '../../servicios/aviso-continuo.service';
 import { IdiomaService } from '../../servicios/idioma.service';
 
-/**
- * Elemento 3. Banner breve sobre el chat. La región aria-live existe siempre en
- * la página para que los lectores de pantalla detecten cada aparición.
- */
 @Component({
   selector: 'app-recordatorio-periodico',
   template: `

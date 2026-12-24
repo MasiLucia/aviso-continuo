@@ -2,7 +2,6 @@ import { ComentarioChat } from '../modelos/producto';
 
 type Plantilla = Omit<ComentarioChat, 'id'>;
 
-/** Comentarios simulados. Algunos reflejan la duda sobre quién presenta. */
 export const COMENTARIOS: readonly Plantilla[] = [
   { autor: 'nube_22', texto: { es: '¡Hola! Recién llego', en: 'Hi! Just got here' } },
   {

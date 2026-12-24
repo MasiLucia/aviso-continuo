@@ -14,7 +14,6 @@ import { AVATAR, COMERCIANTE, PROVEEDOR_IA } from '../../datos/comercio.mock';
 import { IdiomaService } from '../../servicios/idioma.service';
 import { PanelTecnicoComponent } from './panel-tecnico/panel-tecnico.component';
 
-/** Segunda capa de información, abierta desde la «i» de la etiqueta. */
 @Component({
   selector: 'app-panel-informacion',
   imports: [PanelTecnicoComponent],

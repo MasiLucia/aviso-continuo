@@ -15,10 +15,6 @@ import { IdiomaService } from '../../servicios/idioma.service';
 
 const CADA_MEDICION_MS = 500;
 
-/**
- * Elemento 1. Distintivo fijo, sin cierre. No declara que está visible: lo mide
- * en la página (tamaño, posición, opacidad y que nada lo tape) y lo comunica.
- */
 @Component({
   selector: 'app-etiqueta-permanente',
   templateUrl: './etiqueta-permanente.component.html',
@@ -64,7 +60,6 @@ export class EtiquetaPermanenteComponent {
       !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })
     )
       return false;
-    // Nada debe taparla: se comprueba en tres puntos de la etiqueta.
     const y = r.top + r.height / 2;
     return [0.1, 0.5, 0.9].every((f) => {
       const encima = this.documento.elementFromPoint(r.left + r.width * f, y);

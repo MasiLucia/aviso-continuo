@@ -13,7 +13,6 @@ import { ChatEnVivoComponent } from './chat-en-vivo/chat-en-vivo.component';
 import { FichaProductoComponent } from './ficha-producto/ficha-producto.component';
 import { SubtitulosComponent } from './subtitulos/subtitulos.component';
 
-/** Pantalla de la transmisión: compone la venta simulada y los tres avisos. */
 @Component({
   selector: 'app-transmision',
   imports: [
@@ -38,6 +37,5 @@ export class TransmisionComponent {
   protected readonly tienda = COMERCIANTE.nombre;
 
   protected readonly tiempo = computed(() => formatoEmision(this.aviso.segundos()));
-  /** Con el diálogo abierto, el resto de la emisión no recibe foco; la etiqueta sí. */
   protected readonly bloqueada = computed(() => this.aviso.avisoIncorporacion() !== null);
 }

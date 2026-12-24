@@ -16,7 +16,6 @@ import { IdiomaService } from './servicios/idioma.service';
 
 type Panel = 'auditor' | 'configuracion';
 
-/** Organiza la pantalla: emisión, auditor y demostración según el ancho disponible. */
 @Component({
   selector: 'app-root',
   imports: [TransmisionComponent, PanelAuditorComponent, ConfiguracionComponent],
@@ -30,9 +29,7 @@ export class AppComponent {
   protected readonly idioma = inject(IdiomaService);
   protected readonly t = this.idioma.t;
 
-  /** Móvil: el panel se abre como hoja inferior y la emisión sigue visible arriba. */
   protected readonly esMovil = signal(false);
-  /** Proyector: auditor y demostración se ven a la vez. */
   protected readonly esAncho = signal(true);
   private readonly elegido = signal<Panel | null>(null);
 
@@ -55,7 +52,6 @@ export class AppComponent {
     this.elegido.set(this.esMovil() && this.elegido() === panel ? null : panel);
   }
 
-  /** Tras una acción de la demo, en móvil se cierra la hoja para ver el efecto. */
   protected cerrarSiMovil(): void {
     if (this.esMovil()) this.elegido.set(null);
   }

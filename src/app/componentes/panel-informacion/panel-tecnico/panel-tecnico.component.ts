@@ -4,7 +4,6 @@ import { MetadatosContenido } from '../../../modelos/metadatos';
 import { AvisoContinuoService } from '../../../servicios/aviso-continuo.service';
 import { IdiomaService } from '../../../servicios/idioma.service';
 
-/** Metadatos de origen que llevaría el flujo de video (ejemplo, sin validez técnica). */
 @Component({
   selector: 'app-panel-tecnico',
   template: `

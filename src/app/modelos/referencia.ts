@@ -1,6 +1,5 @@
 import { Idioma } from './configuracion';
 
-/** Distingue derecho vinculante, derecho comparado y propuesta propia. */
 export type FuenteReferencia = 'RIA' | 'Analogía' | 'TFE';
 
 export type IdReferencia = 'ria-50-5' | 'kftc-2020' | 'tfe-aviso-continuo';

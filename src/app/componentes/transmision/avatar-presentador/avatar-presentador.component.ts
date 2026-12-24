@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ConfiguracionService } from '../../../servicios/configuracion.service';
 import { IdiomaService } from '../../../servicios/idioma.service';
 
-/** Silueta abstracta, sin rasgos: la «boca» son barras de voz. No representa a nadie. */
 @Component({
   selector: 'app-avatar-presentador',
   templateUrl: './avatar-presentador.component.html',

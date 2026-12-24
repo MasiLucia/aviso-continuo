@@ -11,10 +11,6 @@ const CADA_SUBTITULO_MS = 5000;
 const CADA_COMENTARIO_MS = 3500;
 const MAX_COMENTARIOS = 12;
 
-/**
- * Elementos simulados de la venta. Van siempre a velocidad normal: el modo
- * demostración solo acelera el reloj de la emisión, para que se puedan leer.
- */
 @Injectable({ providedIn: 'root' })
 export class TransmisionMockService {
   private readonly aviso = inject(AvisoContinuoService);
@@ -43,7 +39,6 @@ export class TransmisionMockService {
       clearInterval(comentarios);
     });
 
-    // El espectador tardío aparece en el chat en todos los escenarios.
     effect(() => {
       const n = this.aviso.entradasTardias();
       if (n > 0) untracked(() => this.anunciarEntrada(n));

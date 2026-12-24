@@ -1,4 +1,3 @@
-/** Metadatos simulados; inspirados en credenciales de contenido, sin implementar C2PA. */
 export interface MetadatosContenido {
   readonly generadoPorIA: boolean;
   readonly tipoContenido: string;

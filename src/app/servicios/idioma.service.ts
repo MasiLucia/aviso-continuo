@@ -4,7 +4,6 @@ import { EN } from '../i18n/en';
 import { ES } from '../i18n/es';
 import { Idioma } from '../modelos/configuracion';
 
-/** Cambia el idioma de toda la interfaz sin recargar ni reiniciar la emisión. */
 @Injectable({ providedIn: 'root' })
 export class IdiomaService {
   private readonly documento = inject(DOCUMENT);
@@ -14,7 +13,6 @@ export class IdiomaService {
   readonly region = computed(() => (this.idioma() === 'es' ? 'es-ES' : 'en-IE'));
 
   constructor() {
-    // El atributo lang permite al lector de pantalla pronunciar bien los avisos.
     effect(() => (this.documento.documentElement.lang = this.idioma()));
   }
 

@@ -92,8 +92,6 @@
   }
 }
 
-// Móvil: la emisión ocupa todo; el panel sube como hoja y la emisión se encoge,
-// de modo que la etiqueta permanente nunca queda tapada.
 @media (max-width: 759px) {
   .cabecera {
     flex-wrap: wrap;

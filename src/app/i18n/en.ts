@@ -1,6 +1,5 @@
 import { Textos } from './es';
 
-/** English texts. Typed against the Spanish dictionary: a missing key breaks the build. */
 export const EN: Textos = {
   app: {
     titulo: 'Continuous Notice',

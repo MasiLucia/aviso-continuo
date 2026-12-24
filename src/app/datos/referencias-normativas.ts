@@ -1,9 +1,5 @@
 import { IdReferencia, Referencia } from '../modelos/referencia';
 
-/**
- * Cada evento del auditor remite a estas referencias. El campo «alcance» dice
- * si se trata de derecho vinculante, derecho comparado o propuesta del TFE.
- */
 export const REFERENCIAS: Record<IdReferencia, Referencia> = {
   'ria-50-5': {
     id: 'ria-50-5',

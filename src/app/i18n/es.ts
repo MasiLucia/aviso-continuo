@@ -1,4 +1,3 @@
-/** Textos en español. Es el diccionario de referencia: el inglés debe tener la misma forma. */
 export const ES = {
   app: {
     titulo: 'Aviso Continuo',

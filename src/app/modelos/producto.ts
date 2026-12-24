@@ -10,7 +10,6 @@ export interface ComentarioChat {
   readonly id: number;
   readonly autor: string;
   readonly texto: Record<Idioma, string>;
-  /** Los mensajes de sistema (p. ej. «se unió») se muestran distintos. */
   readonly sistema?: boolean;
 }
 

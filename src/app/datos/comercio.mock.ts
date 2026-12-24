@@ -1,6 +1,5 @@
 import { Producto, Subtitulo } from '../modelos/producto';
 
-/** Todos los datos son ficticios. El dominio .example está reservado (RFC 2606). */
 export const COMERCIANTE = {
   nombre: 'Tienda Aurora',
   razonSocial: 'Tienda Aurora S.L.',
@@ -9,7 +8,6 @@ export const COMERCIANTE = {
 
 export const PROVEEDOR_IA = { nombre: 'Proveedor Ejemplo S.L.' } as const;
 
-/** El avatar de la demostración es abstracto y no reproduce a nadie. */
 export const AVATAR = { imitaPersonaReal: false, ultrasuplantacion: false } as const;
 
 export const PRODUCTO: Producto = {

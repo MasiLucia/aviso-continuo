@@ -6,18 +6,12 @@ import { AuditoriaService } from './auditoria.service';
 import { ConfiguracionService } from './configuracion.service';
 import { SonidoService } from './sonido.service';
 
-/** Minuto al que salta la emisión cuando entra el espectador tardío. */
 export const MINUTO_ENTRADA_TARDIA = 75;
-/** Duración del aviso inicial en el escenario «solo aviso inicial» (segundos de emisión). */
 export const SEGUNDOS_AVISO_INICIAL = 60;
 const TIC_MS = 250;
 const DURACION_RECORDATORIO_MS = 8000;
 const DURACION_PAUSA_MS = 6000;
 
-/**
- * Núcleo del prototipo. Lleva el reloj único de la emisión, decide cuándo se
- * muestra cada aviso y comunica cada hecho al registro de auditoría.
- */
 @Injectable({ providedIn: 'root' })
 export class AvisoContinuoService {
   private readonly config = inject(ConfiguracionService);
@@ -25,12 +19,10 @@ export class AvisoContinuoService {
   private readonly sonido = inject(SonidoService);
   private readonly documento = inject(DOCUMENT);
 
-  // --- Estado público -------------------------------------------------------
   private readonly _segundos = signal(0);
   readonly segundos = this._segundos.asReadonly();
   readonly inicioEmision = signal(new Date());
 
-  /** La etiqueta debería estar en pantalla según el escenario elegido. */
   readonly etiquetaActiva = computed(() => {
     const escenario = this.config.escenario();
     if (escenario === 'continuo') return true;
@@ -40,18 +32,14 @@ export class AvisoContinuoService {
   readonly recordatorio = signal<{ id: number; motivo: MotivoAviso } | null>(null);
   readonly avisoIncorporacion = signal<{ id: number } | null>(null);
   readonly enPausa = signal(false);
-  /** Panel «i» abierto por el espectador. */
   readonly infoAbierta = signal(false);
-  /** Aumenta con cada espectador tardío; lo usa el chat simulado. */
   readonly entradasTardias = signal(0);
 
   readonly segundosHastaRecordatorio = computed(() =>
     Math.max(0, this.ultimoRecordatorio() + this.config.intervaloSegundos() - this._segundos()),
   );
 
-  // --- Estado interno -------------------------------------------------------
   private readonly ultimoRecordatorio = signal(0);
-  /** Recordatorio debido por un motivo distinto del intervalo, a la espera de poder verse. */
   private motivoPendiente: MotivoAviso | null = null;
   private ultimoMinutoVerificado = 0;
   private restanteRecordatorioMs = 0;
@@ -64,7 +52,6 @@ export class AvisoContinuoService {
     inject(DestroyRef).onDestroy(() => this.detener());
   }
 
-  // --- Reloj ----------------------------------------------------------------
   iniciar(): void {
     if (this.temporizador) return;
     this.auditoria.registrar('emision-iniciada', 'info', 0);
@@ -73,7 +60,6 @@ export class AvisoContinuoService {
       const ahora = performance.now();
       const delta = ahora - this.ultimaMarca;
       this.ultimaMarca = ahora;
-      // Con la pestaña oculta nadie está expuesto: la simulación se detiene.
       if (!this.documento.hidden) this.avanzar(Math.min(delta, 2000));
     }, TIC_MS);
   }
@@ -83,7 +69,6 @@ export class AvisoContinuoService {
     this.temporizador = undefined;
   }
 
-  /** Avanza la simulación. Público para poder probarla sin temporizadores reales. */
   avanzar(milisegundosReales: number): void {
     this._segundos.update((s) => s + (milisegundosReales / 1000) * this.config.factorTiempo());
     this.avanzarPausa(milisegundosReales);
@@ -92,8 +77,6 @@ export class AvisoContinuoService {
     this.verificarEtiquetaPorMinuto();
   }
 
-  // --- 1. Etiqueta permanente -----------------------------------------------
-  /** Lo llama EtiquetaPermanenteComponent con el resultado medido en el DOM. */
   informarVisibilidadEtiqueta(visible: boolean): void {
     if (this.auditoria.estado().etiquetaVisible === visible) return;
     this.auditoria.actualizarEstado({ etiquetaVisible: visible });
@@ -116,14 +99,11 @@ export class AvisoContinuoService {
     this.auditoria.registrar('etiqueta-verificada', visible ? 'ok' : 'fallo', this._segundos());
   }
 
-  // --- 2. Aviso de incorporación ----------------------------------------------
-  /** Simula que alguien entra a mitad de la emisión. */
   simularEntradaTardia(): void {
     const objetivo = MINUTO_ENTRADA_TARDIA * 60;
     if (this._segundos() < objetivo) {
       this._segundos.set(objetivo);
       this.ultimoMinutoVerificado = MINUTO_ENTRADA_TARDIA;
-      // El salto no debe generar de golpe los recordatorios intermedios.
       this.ultimoRecordatorio.set(objetivo);
     }
     this.entradasTardias.update((n) => n + 1);
@@ -131,7 +111,6 @@ export class AvisoContinuoService {
     if (this.config.escenario() === 'continuo') {
       this.mostrarIncorporacion('entrada');
     } else if (this.etiquetaActiva()) {
-      // Entró mientras el aviso inicial seguía en pantalla: no hay omisión.
       return;
     } else {
       this.auditoria.actualizarEstado({
@@ -153,10 +132,7 @@ export class AvisoContinuoService {
     this.auditoria.registrar('incorporacion-mostrada', 'ok', this._segundos(), motivo);
   }
 
-  // --- 3. Recordatorio periódico ----------------------------------------------
   private comprobarRecordatorio(): void {
-    // Solo se anota «mostrado» si puede verse. Se pospone durante una pausa (no hay
-    // presentador) y mientras el espectador lee el aviso de incorporación o el panel «i».
     const tapado =
       this.avisoIncorporacion() !== null || (this.infoAbierta() && this.etiquetaActiva());
     if (this.enPausa() || tapado) return;
@@ -172,7 +148,6 @@ export class AvisoContinuoService {
       this.auditoria.registrar('recordatorio-omitido', 'fallo', this._segundos(), motivo);
       return;
     }
-    // Con intervalos muy cortos el banner dura menos, para que se note que reaparece.
     const intervaloRealMs = (this.config.intervaloSegundos() / this.config.factorTiempo()) * 1000;
     this.restanteRecordatorioMs = Math.min(DURACION_RECORDATORIO_MS, intervaloRealMs * 0.6);
     this.recordatorio.set({ id: this.siguienteId++, motivo });
@@ -187,7 +162,6 @@ export class AvisoContinuoService {
     if (this.restanteRecordatorioMs <= 0) this.recordatorio.set(null);
   }
 
-  // --- Interrupciones -----------------------------------------------------------
   simularPausa(): void {
     if (this.enPausa()) return;
     this.enPausa.set(true);
@@ -204,7 +178,6 @@ export class AvisoContinuoService {
     this.motivoPendiente = 'tras-interrupcion';
   }
 
-  // --- Escenarios y reinicio -------------------------------------------------------
   cambiarEscenario(escenario: Escenario): void {
     if (this.config.escenario() === escenario) return;
     this.config.escenario.set(escenario);
@@ -216,13 +189,11 @@ export class AvisoContinuoService {
       this.infoAbierta.set(false);
       return;
     }
-    // Al restablecer el aviso se corrige lo pendiente; los fallos quedan registrados.
     const { recordatorioAlDia, espectadoresSinAviso } = this.auditoria.estado();
     if (espectadoresSinAviso > 0) this.mostrarIncorporacion('recuperacion');
     if (!recordatorioAlDia && !this.enPausa()) this.motivoPendiente = 'recuperacion';
   }
 
-  /** Vuelve al minuto 0 y vacía el registro, conservando la configuración. */
   reiniciar(): void {
     this._segundos.set(0);
     this.inicioEmision.set(new Date());
@@ -238,7 +209,6 @@ export class AvisoContinuoService {
     this.auditoria.actualizarEstado({ recordatorioAlDia: true, espectadoresSinAviso: 0 });
     this.auditoria.registrar('emision-iniciada', 'info', 0);
 
-    // Si la etiqueta no cambia con el reinicio, se anota su estado actual.
     const visible = this.auditoria.estado().etiquetaVisible;
     if (visible !== null && visible === this.etiquetaActiva())
       this.registrarEstadoEtiqueta(visible);

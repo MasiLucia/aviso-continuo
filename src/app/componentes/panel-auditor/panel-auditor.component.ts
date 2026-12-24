@@ -7,7 +7,6 @@ import { AvisoContinuoService } from '../../servicios/aviso-continuo.service';
 import { IdiomaService } from '../../servicios/idioma.service';
 import { formatoEmision } from '../../servicios/tiempo';
 
-/** Vista para una autoridad o para el propio comerciante. */
 @Component({
   selector: 'app-panel-auditor',
   templateUrl: './panel-auditor.component.html',
@@ -33,7 +32,6 @@ export class PanelAuditorComponent {
     () => this.auditoria.eventos().filter((e) => e.tipo === 'etiqueta-verificada').length,
   );
 
-  /** Lo más reciente arriba; las verificaciones por minuto son opcionales. */
   protected readonly filas = computed(() => {
     const todas = this.verVerificaciones();
     return this.auditoria

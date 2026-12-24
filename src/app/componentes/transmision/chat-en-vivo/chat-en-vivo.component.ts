@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { IdiomaService } from '../../../servicios/idioma.service';
 import { TransmisionMockService } from '../../../servicios/transmision-mock.service';
 
-/** Chat simulado. No se anuncia en voz alta para no competir con los avisos. */
 @Component({
   selector: 'app-chat-en-vivo',
   template: `

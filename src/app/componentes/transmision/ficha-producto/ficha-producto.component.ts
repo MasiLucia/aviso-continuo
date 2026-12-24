@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '
 import { PRODUCTO } from '../../../datos/comercio.mock';
 import { IdiomaService } from '../../../servicios/idioma.service';
 
-/** Ficha del producto. El botón «Comprar» solo muestra un mensaje. */
 @Component({
   selector: 'app-ficha-producto',
   templateUrl: './ficha-producto.component.html',

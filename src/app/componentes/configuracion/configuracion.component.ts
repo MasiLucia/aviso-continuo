@@ -9,7 +9,6 @@ import {
 import { IdiomaService } from '../../servicios/idioma.service';
 import { SonidoService } from '../../servicios/sonido.service';
 
-/** Controles de quien presenta la demo. */
 @Component({
   selector: 'app-configuracion',
   templateUrl: './configuracion.component.html',
@@ -17,7 +16,6 @@ import { SonidoService } from '../../servicios/sonido.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ConfiguracionComponent {
-  /** Avisa de que se lanzó una acción visible en la emisión. */
   readonly accion = output<void>();
 
   protected readonly config = inject(ConfiguracionService);
@@ -45,7 +43,6 @@ export class ConfiguracionComponent {
 
   protected alternarSonido(): void {
     this.config.sonido.update((v) => !v);
-    // Se oye al activarlo: sirve de prueba de volumen antes de presentar.
     if (this.config.sonido()) this.sonido.tono();
   }
 }

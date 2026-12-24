@@ -4,7 +4,6 @@
   </div>
 
   <div class="emision__capas">
-    <!-- 1. Etiqueta permanente: siempre por encima de cualquier otra capa. -->
     <div class="emision__etiqueta">
       @if (aviso.etiquetaActiva()) {
         <app-etiqueta-permanente
@@ -30,14 +29,12 @@
 
       <app-subtitulos />
 
-      <!-- 3. Recordatorio periódico: banner sobre el chat. -->
       <app-recordatorio-periodico />
 
       <app-chat-en-vivo class="emision__chat" />
       <app-ficha-producto class="emision__ficha" />
     </div>
 
-    <!-- 2. Aviso de incorporación. -->
     @if (aviso.avisoIncorporacion(); as incorporacion) {
       <app-aviso-incorporacion
         class="emision__superpuesto"

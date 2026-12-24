@@ -21,7 +21,6 @@ function referenciasDe(tipo: TipoEvento): readonly IdReferencia[] {
   return [];
 }
 
-/** Guarda el registro, calcula el cumplimiento y prepara la exportación. */
 @Injectable({ providedIn: 'root' })
 export class AuditoriaService {
   private readonly config = inject(ConfiguracionService);
@@ -30,20 +29,17 @@ export class AuditoriaService {
   private readonly _eventos = signal<readonly EventoAuditoria[]>([]);
   readonly eventos = this._eventos.asReadonly();
 
-  /** Estado actual de las tres condiciones; lo actualiza AvisoContinuoService. */
   readonly estado = signal<EstadoAviso>({
     etiquetaVisible: null,
     recordatorioAlDia: true,
     espectadoresSinAviso: 0,
   });
 
-  /** El estándar del TFE exige las tres condiciones a la vez. */
   readonly cumple = computed(() => {
     const e = this.estado();
     return e.etiquetaVisible === true && e.recordatorioAlDia && e.espectadoresSinAviso === 0;
   });
 
-  /** Las verificaciones por minuto no se cuentan: repiten un fallo ya registrado. */
   readonly fallos = computed(
     () =>
       this._eventos().filter((e) => e.resultado === 'fallo' && e.tipo !== 'etiqueta-verificada')
@@ -78,7 +74,6 @@ export class AuditoriaService {
     this.siguienteId = 1;
   }
 
-  /** Contenido exportable: incluye la configuración para poder interpretar los minutos. */
   exportar(): string {
     const eventos = this._eventos();
     const usadas = new Set(eventos.flatMap((e) => e.referencias));

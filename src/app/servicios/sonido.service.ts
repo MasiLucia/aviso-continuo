@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 
-/** Tono breve generado con Web Audio: no necesita archivos ni conexión. */
 @Injectable({ providedIn: 'root' })
 export class SonidoService {
   private contexto?: AudioContext;

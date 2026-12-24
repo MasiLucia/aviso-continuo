@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { IdiomaService } from '../../../servicios/idioma.service';
 import { TransmisionMockService } from '../../../servicios/transmision-mock.service';
 
-/** Subtítulos rotativos, con frases de urgencia propias del live shopping. */
 @Component({
   selector: 'app-subtitulos',
   template: `
