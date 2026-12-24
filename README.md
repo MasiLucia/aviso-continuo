@@ -28,7 +28,7 @@ Todo es simulado y ficticio: tienda, producto, proveedor, público, chat y firma
 |---|---|---|
 | Art. 50.5 Reglamento (UE) 2024/1689 (RIA) | Vinculante | Información clara y distinguible, **a más tardar** en la primera interacción o exposición, y accesible |
 | Directrices de la Comisión C/2026/6005, punto 143 | No vinculante | La primera exposición se valora también respecto de quienes llegan después |
-| Código de buenas prácticas sobre marcado y etiquetado (2026), submedida 1.2.2.b | Voluntario | Para ultrafalsificaciones en video, con mención expresa del contenido en directo: etiqueta al inicio, a intervalos regulares cuando sea posible y tras interrupciones; alienta la permanente |
+| Código de buenas prácticas sobre transparencia de contenidos generados por IA (2026), submedida 1.2.2.b | Voluntario | Para ultrafalsificaciones en video, con mención expresa del contenido en directo: etiqueta al inicio, a intervalos regulares cuando sea posible y tras interrupciones; alienta la permanente |
 | KFTC (Corea del Sur), pauta de 2020 | Derecho comparado, por analogía | Los 5 minutos se refieren a revelar publicidad en directos, no a presentadores de IA |
 
 La propuesta convierte en exigible, concreto y auditable lo que hoy figura sobre todo como orientación.

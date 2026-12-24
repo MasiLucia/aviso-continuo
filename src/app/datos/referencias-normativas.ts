@@ -33,8 +33,8 @@ export const REFERENCIAS: Record<IdReferencia, Referencia> = {
     id: 'codigo-1-2-2-b',
     fuente: 'Código',
     cita: {
-      es: 'Código de buenas prácticas sobre marcado y etiquetado, submedida 1.2.2.b',
-      en: 'Code of Practice on marking and labelling, Sub-measure 1.2.2(b)',
+      es: 'Código de buenas prácticas sobre transparencia de contenidos generados por IA, submedida 1.2.2.b',
+      en: 'Code of Practice on Transparency of AI-Generated Content, Sub-measure 1.2.2(b)',
     },
     alcance: {
       es: 'Voluntario; ultrafalsificaciones en video. Etiqueta al inicio, a intervalos regulares cuando sea posible y tras interrupciones; alienta la permanente.',
