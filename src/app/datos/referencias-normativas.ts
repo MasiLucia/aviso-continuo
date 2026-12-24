@@ -21,8 +21,8 @@ export const REFERENCIAS: Record<IdReferencia, Referencia> = {
     id: 'kftc-2020',
     fuente: 'Analogía',
     cita: {
-      es: 'KFTC (Corea del Sur), Directrices sobre recomendaciones y avales (2026), p. 7',
-      en: 'KFTC (South Korea), Guidelines on Recommendations and Endorsements (2026), p. 7',
+      es: 'KFTC (2026), Directrices sobre recomendaciones y avales, p. 7',
+      en: 'KFTC (2026), Guidelines on Recommendations and Endorsements, p. 7',
     },
     alcance: {
       es: 'Derecho comparado, por analogía: cada 5 minutos, pero referida a revelar publicidad, no a presentadores de IA.',
