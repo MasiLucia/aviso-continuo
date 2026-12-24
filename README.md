@@ -28,16 +28,16 @@ Todo es simulado y ficticio: tienda, producto, proveedor, público, chat y firma
 |---|---|---|
 | Art. 50.5 Reglamento (UE) 2024/1689 (RIA) | Vinculante | Información clara y distinguible, **a más tardar** en la primera interacción o exposición, y accesible |
 | Directrices de la Comisión C/2026/6005, punto 143 | No vinculante | La primera exposición se valora también respecto de quienes llegan después |
-| Código de buenas prácticas sobre marcado y etiquetado (2026), submedida 1.2.2.b | Voluntario | Para ultrasuplantaciones en video, con mención expresa del contenido en directo: etiqueta al inicio, a intervalos regulares cuando sea posible y tras interrupciones; alienta la permanente |
+| Código de buenas prácticas sobre marcado y etiquetado (2026), submedida 1.2.2.b | Voluntario | Para ultrafalsificaciones en video, con mención expresa del contenido en directo: etiqueta al inicio, a intervalos regulares cuando sea posible y tras interrupciones; alienta la permanente |
 | KFTC (Corea del Sur), pauta de 2020 | Derecho comparado, por analogía | Los 5 minutos se refieren a revelar publicidad en directos, no a presentadores de IA |
 
 La propuesta convierte en exigible, concreto y auditable lo que hoy figura sobre todo como orientación.
 
-- **Régimen aplicable.** El avatar de la demo es abstracto y hace de sustituto neutro. Que un caso real entre en el art. 50.1 (interacción) o en el 50.4 (ultrasuplantación) depende de sus hechos.
+- **Régimen aplicable.** El avatar de la demo es abstracto y hace de sustituto neutro. Que un caso real entre en el art. 50.1 (interacción) o en el 50.4 (ultrafalsificación) depende de sus hechos.
 - **Icono.** Se usa el icono básico «AI» de la Unión Europea, de uso libre. No implica adhesión al Código.
 - **Accesibilidad.** El objetivo es WCAG 2.1 AA, con EN 301 549 y la Directiva (UE) 2019/882 como referencia: foco gestionado, teclado, `aria-live="polite"`, contraste y respeto de «reducir movimiento».
 
-Conviene cotejar las citas con los textos oficiales antes de reproducirlas; en especial el punto 143 y la pauta de la KFTC, consultados por vía indirecta.
+Las referencias se cotejaron con las fuentes oficiales: Directrices de la Comisión sobre el art. 50 RIA (C/2026/6005, DOUE de 12.11.2026), Código de buenas prácticas sobre transparencia de contenidos generados por IA (versión final de 10.6.2026) y Directrices de la KFTC sobre recomendaciones y avales (revisión de 2020, vigente desde el 1.9.2020).
 
 ## Guion breve para la presentación
 

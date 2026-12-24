@@ -37,7 +37,7 @@ export const REFERENCIAS: Record<IdReferencia, Referencia> = {
       en: 'Code of Practice on marking and labelling, Sub-measure 1.2.2(b)',
     },
     alcance: {
-      es: 'Voluntario; ultrasuplantaciones en video. Etiqueta al inicio, a intervalos regulares cuando sea posible y tras interrupciones; alienta la permanente.',
+      es: 'Voluntario; ultrafalsificaciones en video. Etiqueta al inicio, a intervalos regulares cuando sea posible y tras interrupciones; alienta la permanente.',
       en: 'Voluntary; deep fake video. Label at the start, at regular intervals where possible and after interruptions; encourages a permanent one.',
     },
   },

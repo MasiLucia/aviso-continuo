@@ -44,12 +44,12 @@ export const ES = {
     comerciante: 'Comerciante responsable',
     proveedor: 'Proveedor de la herramienta de IA',
     imita: '¿Imita a una persona real?',
-    ultra: 'Ultrasuplantación (arts. 3.60 y 50.4 RIA)',
+    ultra: 'Ultrafalsificación (arts. 3.60 y 50.4 RIA)',
     ultraNota:
       'El avatar de esta demo es abstracto y hace de sustituto neutro. Un avatar humano realista podría serlo aunque no copie a nadie en concreto.',
     base: 'Base jurídica de referencia',
     baseValor:
-      'Art. 50.1 si el avatar interactúa con el público; art. 50.4 si hay ultrasuplantación; art. 50.5, momento y forma.',
+      'Art. 50.1 si el avatar interactúa con el público; art. 50.4 si hay ultrafalsificación; art. 50.5, momento y forma.',
     reclamar: 'Cómo reclamar',
     reclamarNota:
       'Enlace ficticio: aquí se abriría el procedimiento de reclamación de Tienda Aurora.',
