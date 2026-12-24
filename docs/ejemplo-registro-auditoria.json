@@ -34,7 +34,6 @@
       "escenario": "continuo",
       "referencias": [
         "ria-50-5",
-        "codigo-1-2-2-b",
         "tfe-aviso-continuo"
       ]
     },
@@ -47,7 +46,6 @@
       "escenario": "continuo",
       "referencias": [
         "ria-50-5",
-        "codigo-1-2-2-b",
         "tfe-aviso-continuo"
       ]
     },
@@ -60,7 +58,6 @@
       "escenario": "continuo",
       "referencias": [
         "ria-50-5",
-        "codigo-1-2-2-b",
         "tfe-aviso-continuo"
       ]
     },
@@ -73,7 +70,6 @@
       "escenario": "continuo",
       "referencias": [
         "ria-50-5",
-        "codigo-1-2-2-b",
         "tfe-aviso-continuo"
       ]
     },
@@ -86,7 +82,6 @@
       "escenario": "continuo",
       "referencias": [
         "ria-50-5",
-        "codigo-1-2-2-b",
         "tfe-aviso-continuo"
       ]
     },
@@ -99,7 +94,6 @@
       "escenario": "continuo",
       "motivo": "periodico",
       "referencias": [
-        "codigo-1-2-2-b",
         "kftc-2020",
         "tfe-aviso-continuo"
       ]
@@ -113,7 +107,6 @@
       "escenario": "continuo",
       "referencias": [
         "ria-50-5",
-        "codigo-1-2-2-b",
         "tfe-aviso-continuo"
       ]
     },
@@ -127,7 +120,6 @@
       "motivo": "entrada",
       "referencias": [
         "ria-50-5",
-        "directrices-143",
         "tfe-aviso-continuo"
       ]
     },
@@ -140,7 +132,6 @@
       "escenario": "continuo",
       "referencias": [
         "ria-50-5",
-        "directrices-143",
         "tfe-aviso-continuo"
       ]
     },
@@ -162,7 +153,6 @@
       "escenario": "sin-aviso",
       "referencias": [
         "ria-50-5",
-        "codigo-1-2-2-b",
         "tfe-aviso-continuo"
       ]
     },
@@ -176,7 +166,6 @@
       "motivo": "entrada",
       "referencias": [
         "ria-50-5",
-        "directrices-143",
         "tfe-aviso-continuo"
       ]
     },
@@ -189,7 +178,6 @@
       "escenario": "sin-aviso",
       "referencias": [
         "ria-50-5",
-        "codigo-1-2-2-b",
         "tfe-aviso-continuo"
       ]
     },
@@ -202,7 +190,6 @@
       "escenario": "sin-aviso",
       "referencias": [
         "ria-50-5",
-        "codigo-1-2-2-b",
         "tfe-aviso-continuo"
       ]
     },
@@ -215,7 +202,6 @@
       "escenario": "sin-aviso",
       "referencias": [
         "ria-50-5",
-        "codigo-1-2-2-b",
         "tfe-aviso-continuo"
       ]
     },
@@ -228,7 +214,6 @@
       "escenario": "sin-aviso",
       "referencias": [
         "ria-50-5",
-        "codigo-1-2-2-b",
         "tfe-aviso-continuo"
       ]
     },
@@ -241,7 +226,6 @@
       "escenario": "sin-aviso",
       "motivo": "periodico",
       "referencias": [
-        "codigo-1-2-2-b",
         "kftc-2020",
         "tfe-aviso-continuo"
       ]
@@ -255,7 +239,6 @@
       "escenario": "sin-aviso",
       "referencias": [
         "ria-50-5",
-        "codigo-1-2-2-b",
         "tfe-aviso-continuo"
       ]
     },
@@ -268,7 +251,6 @@
       "escenario": "sin-aviso",
       "referencias": [
         "ria-50-5",
-        "codigo-1-2-2-b",
         "tfe-aviso-continuo"
       ]
     }
@@ -281,12 +263,6 @@
       "alcance": "Vinculante. Información clara y distinguible, a más tardar en la primera interacción o exposición, y accesible."
     },
     {
-      "id": "codigo-1-2-2-b",
-      "fuente": "Código",
-      "cita": "Código de buenas prácticas sobre transparencia de contenidos generados por IA, submedida 1.2.2.b",
-      "alcance": "Voluntario; ultrafalsificaciones en video. Etiqueta al inicio, a intervalos regulares cuando sea posible y tras interrupciones; alienta la permanente."
-    },
-    {
       "id": "tfe-aviso-continuo",
       "fuente": "TFE",
       "cita": "Propuesta del TFE: aviso continuo",
@@ -295,14 +271,8 @@
     {
       "id": "kftc-2020",
       "fuente": "Analogía",
-      "cita": "KFTC (Corea del Sur), pauta de 2020 para directos",
+      "cita": "KFTC (Corea del Sur), Directrices sobre recomendaciones y avales (2026), p. 7",
       "alcance": "Derecho comparado, por analogía: cada 5 minutos, pero referida a revelar publicidad, no a presentadores de IA."
-    },
-    {
-      "id": "directrices-143",
-      "fuente": "Directrices",
-      "cita": "Directrices de la Comisión sobre el art. 50 (C/2026/6005), punto 143",
-      "alcance": "No vinculante. La primera exposición se valora también respecto de cada persona que llega después."
     }
   ]
 }

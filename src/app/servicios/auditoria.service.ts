@@ -10,21 +10,9 @@ import {
 import { IdReferencia } from '../modelos/referencia';
 import { ConfiguracionService } from './configuracion.service';
 
-const REFERENCIAS_ETIQUETA: readonly IdReferencia[] = [
-  'ria-50-5',
-  'codigo-1-2-2-b',
-  'tfe-aviso-continuo',
-];
-const REFERENCIAS_INCORPORACION: readonly IdReferencia[] = [
-  'ria-50-5',
-  'directrices-143',
-  'tfe-aviso-continuo',
-];
-const REFERENCIAS_RECORDATORIO: readonly IdReferencia[] = [
-  'codigo-1-2-2-b',
-  'kftc-2020',
-  'tfe-aviso-continuo',
-];
+const REFERENCIAS_ETIQUETA: readonly IdReferencia[] = ['ria-50-5', 'tfe-aviso-continuo'];
+const REFERENCIAS_INCORPORACION: readonly IdReferencia[] = ['ria-50-5', 'tfe-aviso-continuo'];
+const REFERENCIAS_RECORDATORIO: readonly IdReferencia[] = ['kftc-2020', 'tfe-aviso-continuo'];
 
 function referenciasDe(tipo: TipoEvento): readonly IdReferencia[] {
   if (tipo.startsWith('etiqueta')) return REFERENCIAS_ETIQUETA;

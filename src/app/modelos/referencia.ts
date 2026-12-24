@@ -1,10 +1,9 @@
 import { Idioma } from './configuracion';
 
-/** Distingue derecho vinculante, orientación no vinculante y propuesta propia. */
-export type FuenteReferencia = 'RIA' | 'Directrices' | 'Código' | 'Analogía' | 'TFE';
+/** Distingue derecho vinculante, derecho comparado y propuesta propia. */
+export type FuenteReferencia = 'RIA' | 'Analogía' | 'TFE';
 
-export type IdReferencia =
-  'ria-50-5' | 'directrices-143' | 'codigo-1-2-2-b' | 'kftc-2020' | 'tfe-aviso-continuo';
+export type IdReferencia = 'ria-50-5' | 'kftc-2020' | 'tfe-aviso-continuo';
 
 export interface Referencia {
   readonly id: IdReferencia;

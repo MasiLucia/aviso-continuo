@@ -159,7 +159,7 @@ describe('AvisoContinuoService', () => {
     const datos = JSON.parse(auditoria.exportar());
     expect(datos.avisoContinuo).toBe('CUMPLE');
     expect(datos.eventos.length).toBe(auditoria.eventos().length);
-    expect(datos.referencias.map((r: { id: string }) => r.id)).toContain('codigo-1-2-2-b');
+    expect(datos.referencias.map((r: { id: string }) => r.id)).toContain('ria-50-5');
   });
 
   it('reiniciar vuelve al minuto 0 y vacía el registro', () => {

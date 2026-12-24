@@ -60,7 +60,7 @@ export const EN: Textos = {
     tecnicoNota:
       'Example in line with Art. 50(2) AI Act. The signature is simulated and does not implement C2PA.',
     icono:
-      'European Union "AI" icon, free to use. Using it does not imply adherence to the Code of Practice.',
+      'European Union "AI" icon, free to use.',
   },
   auditor: {
     titulo: 'Auditor',

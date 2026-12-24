@@ -59,7 +59,7 @@ export const ES = {
     tecnicoNota:
       'Ejemplo en la línea del art. 50.2 RIA. La firma es simulada y no implementa C2PA.',
     icono:
-      'Icono «AI» de la Unión Europea, de uso libre. Usarlo no implica adhesión al Código de buenas prácticas.',
+      'Icono «AI» de la Unión Europea, de uso libre.',
   },
   auditor: {
     titulo: 'Auditor',
