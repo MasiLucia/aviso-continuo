@@ -48,11 +48,11 @@ La referencia de la KFTC se cotejó con la fuente oficial: Directrices de la KFT
 
 ## Ejecutar
 
-Requiere Node 20.19, 22.12 o 24 (o posterior dentro de esas líneas).
+Requiere Node 20.19, 22.12 o 24 (o posterior dentro de esas líneas). La demo se abre en http://localhost:4200.
 
 ```bash
 npm install
-npx ng serve          # http://localhost:4200
+npx ng serve
 npx ng test --watch=false
 ```
 
